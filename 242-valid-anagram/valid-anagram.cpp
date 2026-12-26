@@ -1,18 +1,17 @@
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-        int n = s.size();
-        if(s.size() != t.size()) return false;
-        vector<int> freq(26,0);
-        for(int i =0; i<s.size(); i++){
-            freq[s[i]-'a']++;
+        unordered_map<char,int> mp;
+        for(auto &a: s){
+            mp[a]++;
         }
-        for(int i=0; i<t.size(); i++){
-            freq[t[i]-'a']--;
+        for(auto &a: t){
+            mp[a]--;
+            if(mp[a] == 0){
+                mp.erase(a);
+            }
         }
-        for(int i=0; i<26; i++){
-            if(freq[i] > 0) return false;
-        }
-        return true;
+        if(mp.empty()) return true;
+        return false;
     }
 };
