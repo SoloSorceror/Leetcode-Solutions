@@ -5,6 +5,7 @@ class Solution {
 
         for(int j=0; j<=9; j++){
             int val = 10*i + j;
+            if(val>n) break;
             rec(val,n,answer);
         }
 
