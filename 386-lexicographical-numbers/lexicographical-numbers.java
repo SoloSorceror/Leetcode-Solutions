@@ -1,18 +1,21 @@
 class Solution {
+    private void rec(int i, int n, List<Integer> answer){
+        if(i > n) return;
+        answer.add(i);
+
+        for(int j=0; j<=9; j++){
+            int val = 10*i + j;
+            rec(val,n,answer);
+        }
+
+    }
+
     public List<Integer> lexicalOrder(int n) {
-        List<String> list = new ArrayList<>();
-
-        for(int i=1; i<=n; i++){
-            list.add(String.valueOf(i));
+        List<Integer> answer = new ArrayList<>();
+    
+        for(int i=1; i<=9; i++){
+            rec(i,n,answer);
         }
-        list.sort(null);
-
-        List <Integer> answer = new ArrayList<>();
-        for(int i=0; i<list.size(); i++){
-            answer.add(Integer.parseInt(list.get(i)));
-        }
-
         return answer;
-
     }
 }
