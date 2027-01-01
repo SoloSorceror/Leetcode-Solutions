@@ -1,15 +1,13 @@
 class Solution {
     public int removeDuplicates(int[] nums) {
-        // have a left pointer, and iterate right if same value skip and diff then increment left and then swap with right
+        int itr = 0;
 
-        int left = 0;
-
-        for(int right = 0; right<nums.length; right++){
-            if(nums[left] != nums[right]){
-                left++;
-                nums[left] = nums[right];
+        for(int i=1; i<nums.length; i++){
+            if(nums[itr] != nums[i]){
+                itr++;
+                nums[itr] = nums[i];
             }
         }
-        return left+1;
+        return itr+1;
     }
 }
